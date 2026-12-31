@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="150" viewBox="0 0 760 150" role="img" aria-label="How it works: username, GitHub API, metrics, markdown report or terminal summary">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f7fd8"/></marker></defs>
+  <style>text{font-family:"Segoe UI",Helvetica,Arial,sans-serif}</style>
+  <rect x="10" y="45" width="140" height="60" rx="10" fill="#e8f3ff" stroke="#2f7fd8" stroke-width="2"/>
+  <text x="80" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b3d7a">GitHub user</text>
+  <text x="80" y="92" text-anchor="middle" font-size="12" fill="#335">e.g. octocat</text>
+  <rect x="200" y="45" width="160" height="60" rx="10" fill="#e8f3ff" stroke="#2f7fd8" stroke-width="2"/>
+  <text x="280" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b3d7a">GitHub REST API</text>
+  <text x="280" y="92" text-anchor="middle" font-size="12" fill="#335">all public repos, paged</text>
+  <rect x="410" y="45" width="150" height="60" rx="10" fill="#e8f3ff" stroke="#2f7fd8" stroke-width="2"/>
+  <text x="485" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b3d7a">Metrics</text>
+  <text x="485" y="92" text-anchor="middle" font-size="12" fill="#335">stars, forks, languages</text>
+  <rect x="610" y="15" width="140" height="50" rx="10" fill="#2f7fd8"/>
+  <text x="680" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">Markdown report</text>
+  <rect x="610" y="85" width="140" height="50" rx="10" fill="#2f7fd8"/>
+  <text x="680" y="108" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">Summary / JSON</text>
+  <text x="680" y="125" text-anchor="middle" font-size="11" fill="#dff">terminal or Action</text>
+  <line x1="150" y1="75" x2="196" y2="75" stroke="#2f7fd8" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="360" y1="75" x2="406" y2="75" stroke="#2f7fd8" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="560" y1="70" x2="606" y2="45" stroke="#2f7fd8" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="560" y1="80" x2="606" y2="108" stroke="#2f7fd8" stroke-width="2" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="308" viewBox="0 0 760 308" role="img" aria-label="gh-portfolio-metrics summary output for octocat">
+<rect width="100%" height="100%" rx="12" fill="#0b1e3a"/>
+<rect width="100%" height="36" rx="12" fill="#12305c"/><rect y="24" width="100%" height="12" fill="#12305c"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text x="380.0" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9cc9ff">terminal</text>
+<text x="22" y="64" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve"><tspan fill="#5ec8ff">$</tspan><tspan fill="#e6f1ff"> npx github:hvilleg-dev/gh-portfolio-metrics summary octocat</tspan></text>
+<text x="22" y="88" font-family="Consolas, Menlo, monospace" font-size="15" font-weight="bold" fill="#7fd3ff" xml:space="preserve">GitHub portfolio of @octocat</text>
+<text x="22" y="112" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve"><tspan fill="#9fb3c8">  Public repositories  </tspan><tspan fill="#ffffff" font-weight="bold">6</tspan></text>
+<text x="22" y="136" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve"><tspan fill="#9fb3c8">  Stars                </tspan><tspan fill="#ffffff" font-weight="bold">22,806</tspan></text>
+<text x="22" y="160" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve"><tspan fill="#9fb3c8">  Forks                </tspan><tspan fill="#ffffff" font-weight="bold">172,277</tspan></text>
+<text x="22" y="184" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve"><tspan fill="#9fb3c8">  Open issues and PRs  </tspan><tspan fill="#ffffff" font-weight="bold">30,262</tspan></text>
+<text x="22" y="208" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve"><tspan fill="#9fb3c8">  Updated (30 days)    </tspan><tspan fill="#ffffff" font-weight="bold">0</tspan></text>
+<text x="22" y="232" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve"><tspan fill="#9fb3c8">  Top languages        </tspan><tspan fill="#ffffff" font-weight="bold">Unknown 67%, CSS 17%, HTML 17%</tspan></text>
+<text x="22" y="256" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve"><tspan fill="#9fb3c8">  Most starred         </tspan><tspan fill="#ffffff" font-weight="bold">Spoon-Knife (14,395)</tspan></text>
+</svg>
