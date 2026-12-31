@@ -1,35 +1,46 @@
 {
   "name": "gh-portfolio-metrics",
-  "version": "1.0.0",
-  "description": "CLI and GitHub Action that generates comprehensive markdown analytics reports for any GitHub profile's public repositories.",
-  "main": "src/cli.js",
+  "version": "2.0.0",
+  "description": "CLI and GitHub Action that turns the public repositories of any GitHub user into a markdown report: stars, forks, languages, licenses, topics and recent activity.",
+  "main": "src/index.js",
   "bin": {
     "gh-portfolio-metrics": "bin/gh-portfolio-metrics.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "action.yml",
+    "README.md",
+    "README.es.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/gh-portfolio-metrics.js"
   },
   "keywords": [
     "github",
     "portfolio",
     "metrics",
     "analytics",
-    "developer-tools",
+    "cli",
     "github-action",
-    "profile-stats"
+    "profile-stats",
+    "readme",
+    "developer-tools"
   ],
   "author": "Harold Villegas (hvilleg-dev) <hvilleg@gmail.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hvilleg-dev/gh-portfolio-metrics.git"
+    "url": "git+https://github.com/hvilleg-dev/gh-portfolio-metrics.git"
   },
   "bugs": {
     "url": "https://github.com/hvilleg-dev/gh-portfolio-metrics/issues",
     "email": "hvilleg@gmail.com"
   },
-  "scripts": {
-    "test": "node tests/analyzer.test.js",
-    "start": "node bin/gh-portfolio-metrics.js"
-  },
+  "homepage": "https://github.com/hvilleg-dev/gh-portfolio-metrics#readme",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20"
   }
 }

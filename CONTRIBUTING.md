@@ -1,32 +1,35 @@
 # Contributing to gh-portfolio-metrics
 
-## Development Setup
+**English** · [Español](CONTRIBUTING.es.md)
+
+Thanks for helping. Small, focused pull requests are easiest to review.
+
+## Setup
+
+There is nothing to install: the project has no dependencies.
 
 ```bash
 git clone https://github.com/hvilleg-dev/gh-portfolio-metrics.git
 cd gh-portfolio-metrics
-npm install
-npm run dev collect $GITHUB_TOKEN
+npm test
+node bin/gh-portfolio-metrics.js summary octocat
 ```
 
-## Making Changes
+You need Node.js 20 or newer.
 
-1. Create a feature branch: `git checkout -b feature/new-metric`
-2. Add tests for all new metrics
-3. Ensure tests pass: `npm test`
-4. Maintain 80%+ coverage
-5. Commit with convention: `git commit -m "feat: add new metric"`
-6. Push and create PR
+## Making changes
 
-## Testing Requirements
+1. Create a branch: `git checkout -b feat/new-metric`.
+2. Add or update tests in `tests/`. They use the built-in `node:test` runner and a fake `fetch`, so they never call GitHub.
+3. Run `npm test`.
+4. Use [Conventional Commits](https://www.conventionalcommits.org/): `feat: add language bytes`, `fix: handle empty users`.
+5. Open a pull request against `master`. CI runs on Linux, Windows and macOS with Node.js 20, 22 and 24.
 
-- All new features must have unit tests
-- Coverage must remain above 80%
-- Integration tests for GitHub API interactions
+## Where things live
 
-## Code Guidelines
+- `src/fetcher.js` reads repositories and the user profile from the GitHub API.
+- `src/analyzer.js` turns them into metrics.
+- `src/report.js` writes the markdown report and the terminal summary.
+- `src/cli.js` is the command, `src/action.js` the GitHub Action.
 
-- Use TypeScript strict mode
-- Follow ESLint configuration
-- Add JSDoc comments for public APIs
-- Keep functions focused and small
+Please keep the project free of runtime dependencies.

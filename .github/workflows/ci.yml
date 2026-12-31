@@ -2,25 +2,62 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
-    branches: [main]
+    branches: [master]
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
+  test:
+    name: Test (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
-      - run: npm ci
-      - run: npm run build
-      - run: npm run lint
-      - run: npm test -- --coverage
-      - uses: codecov/codecov-action@v4
-        if: matrix.node-version == '22.x'
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: CLI starts
+        run: |
+          node bin/gh-portfolio-metrics.js --version
+          node bin/gh-portfolio-metrics.js --help
+      - name: Package contains the command
+        shell: bash
+        run: npm pack --dry-run 2>&1 | tee pack.txt && grep -q "bin/gh-portfolio-metrics.js" pack.txt
+
+  live:
+    name: Live run against the GitHub API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: CLI summary and report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node bin/gh-portfolio-metrics.js summary hvilleg-dev
+          node bin/gh-portfolio-metrics.js report hvilleg-dev -o out/report.md
+          grep -q "## Top repositories" out/report.md
+      - name: The action itself
+        id: metrics
+        uses: ./
+        with:
+          username: hvilleg-dev
+          output-file: out/action-report.md
+      - name: Check action outputs
+        env:
+          REPOS: ${{ steps.metrics.outputs.repo-count }}
+          FILE: ${{ steps.metrics.outputs.report-file }}
+        run: |
+          echo "Repositories: $REPOS"
+          test "$REPOS" -gt 0
+          test -s "$FILE"

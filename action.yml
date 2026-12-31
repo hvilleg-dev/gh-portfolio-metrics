@@ -1,25 +1,56 @@
 name: 'GitHub Portfolio Metrics'
-description: 'Generate GitHub portfolio metrics reports'
+description: 'Writes a markdown report of the public repositories of a GitHub user: stars, forks, languages, licenses and topics.'
 author: 'Harold Villegas'
+branding:
+  icon: 'bar-chart-2'
+  color: 'blue'
 
 inputs:
+  username:
+    description: 'GitHub username to report on. Defaults to the owner of the repository running the workflow.'
+    required: false
+    default: ${{ github.repository_owner }}
   github-token:
-    description: 'GitHub token for API access'
-    required: true
+    description: 'Token for the GitHub API. The default workflow token is enough.'
+    required: false
+    default: ${{ github.token }}
   output-file:
-    description: 'Output markdown file path'
+    description: 'Path of the markdown report, relative to the workspace.'
     required: false
     default: 'PORTFOLIO_METRICS.md'
-  username:
-    description: 'GitHub username (defaults to current user)'
+  include-forks:
+    description: 'Set to "true" to count forked repositories too.'
     required: false
+    default: 'false'
 
 outputs:
+  repo-count:
+    description: 'Number of public repositories counted'
+    value: ${{ steps.run.outputs.repo-count }}
+  total-stars:
+    description: 'Total stars'
+    value: ${{ steps.run.outputs.total-stars }}
+  total-forks:
+    description: 'Total forks'
+    value: ${{ steps.run.outputs.total-forks }}
+  report-file:
+    description: 'Path of the markdown report'
+    value: ${{ steps.run.outputs.report-file }}
   metrics:
-    description: 'JSON stringified metrics object'
+    description: 'All metrics as a JSON string'
+    value: ${{ steps.run.outputs.metrics }}
   report:
-    description: 'Markdown report content'
+    description: 'The markdown report'
+    value: ${{ steps.run.outputs.report }}
 
 runs:
-  using: 'node20'
-  main: 'dist/action.js'
+  using: 'composite'
+  steps:
+    - id: run
+      shell: bash
+      env:
+        INPUT_USERNAME: ${{ inputs.username }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_OUTPUT_FILE: ${{ inputs.output-file }}
+        INPUT_INCLUDE_FORKS: ${{ inputs.include-forks }}
+      run: node "$GITHUB_ACTION_PATH/src/action.js"
